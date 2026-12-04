@@ -137,6 +137,24 @@ td.id{font:700 12.5px Consolas,monospace;white-space:nowrap;cursor:pointer;color
 .bar .mini b{color:var(--ok)}
 #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:13.5px;z-index:50;display:none;max-width:90vw}
 td.ansc{font-size:12.5px;color:var(--fg2);min-width:180px;white-space:pre-wrap}
+.qf{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:9px}
+.qf .go1{font-size:12.5px;font-weight:700;text-decoration:none;background:var(--accent);color:#fff;padding:6px 11px;border-radius:8px}
+.qf button{font:inherit;font-size:12.5px;padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+.qf button:hover{border-color:var(--accent);color:var(--accent)}
+.more{margin-top:8px}.more summary{cursor:pointer;font-size:12.5px;color:var(--muted);list-style:none;display:inline-block;padding:2px 0}
+.more summary::-webkit-details-marker{display:none}.more summary::before{content:"▸ ";}.more[open] summary::before{content:"▾ ";}
+.more[open] summary{color:var(--fg2);font-weight:600}
+.stg{margin-left:auto;font-size:11.5px;font-weight:700;color:var(--ai);background:var(--ai-bg);padding:1px 8px;border-radius:9px}
+.lv{display:grid;grid-template-columns:230px minmax(0,1fr);gap:20px;margin-top:16px}
+.lnav{position:sticky;top:70px;align-self:start;display:flex;flex-direction:column;gap:4px}
+.lnav button{font:inherit;text-align:left;font-size:13.5px;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer;display:flex;justify-content:space-between;gap:8px}
+.lnav button i{font-style:normal;font-size:12px;color:var(--muted);white-space:nowrap}.lnav button i.full{color:var(--ok);font-weight:700}
+.lnav button:hover{border-color:var(--accent)}
+.asec{max-width:880px;margin-bottom:26px;scroll-margin-top:70px}
+.asec h2{font-size:17px;margin:0 0 10px;display:flex;align-items:baseline;gap:8px}.asec h2 span{font-size:12.5px;font-weight:400;color:var(--muted)}
+.qs1{display:flex;flex-direction:column;gap:12px}
+.qs1 .q{padding:16px 18px}.qs1 .q .t{font-size:15px}
+@media (max-width:900px){.lv{grid-template-columns:1fr}.lnav{position:static;flex-direction:row;flex-wrap:wrap}}
 .hide{display:none!important}
 .empty{padding:14px;color:var(--muted);font-size:13px}
 footer{margin-top:36px;color:var(--muted);font-size:12.5px;line-height:1.7}
@@ -156,9 +174,9 @@ footer{margin-top:36px;color:var(--muted);font-size:12.5px;line-height:1.7}
     <li><b>흐름도로 보기</b> — 8단계 흐름도(액터 레인 × 단계) 위에서 질문을 이해할 때. 단계 머리글을 누르면 단계 설명과 질문이, 박스를 누르면 그 업무에 걸린 질문이 오른쪽에 나옵니다. 질문 카드를 누르면 그 질문이 걸친 박스가 흐름도에 빨간 테두리로 표시됩니다. 박스의 숫자는 연결된 질문 수입니다.</li>
     <li><b>단계별 설명</b> — 답변자가 “이 질문이 업무 흐름 어디에 해당하는지” 먼저 보게 할 때. 단계 설명 → 흐름도 박스 → 그 단계 화면 → 질문 순서.</li>
     <li><b>액터 화면별</b> — 역할마다 자기 화면을 열어 보며 답하게 할 때. 화면 하나에 걸린 질문만 모아 보여 주고, ‘화면 열기’는 그 역할로 로그인된 화면을 엽니다.</li>
-    <li><b>질문지 순서</b> — 엑셀 질문지 번호(A-01 ~ I-06) 그대로 보면서 연결만 확인할 때.</li>
+    <li><b>질문별 카드</b> — 질문지 순서(A-01 ~ I-06) 그대로 한 장씩 읽으며 답할 때. 답변하기 가장 편한 보기입니다.</li>
     <li><b>답변</b> — 어느 보기에서든 질문 카드의 노란 칸에 바로 적습니다. 같은 질문은 어느 보기에서 적어도 하나로 저장됩니다.</li>
-    <li>질문 카드의 <span class="chip" style="background:var(--chip)">화면에서 볼 것</span>은 그 답에 따라 프로토타입의 무엇이 바뀌는지입니다. 인터뷰 진행자가 설명할 때 씁니다.</li>
+    <li>카드의 <b>화면 열기</b>는 그 질문과 관련된 프로토타입 화면을, <b>흐름도에서 위치</b>는 8단계 흐름도에서 그 질문이 걸친 업무를 보여 줍니다. 설계 문서 링크와 ‘화면에서 볼 것’은 <b>자세히</b>를 누르면 펼쳐집니다.</li>
   </ol>
 </div>
 
@@ -182,7 +200,7 @@ footer{margin-top:36px;color:var(--muted);font-size:12.5px;line-height:1.7}
     <button data-v="flow" class="on">① 흐름도로 보기</button>
     <button data-v="stage">② 단계별 설명</button>
     <button data-v="actor">③ 액터 화면별</button>
-    <button data-v="list">④ 질문지 순서</button>
+    <button data-v="list">④ 질문별 카드 (답변용)</button>
     <button data-v="gap">⑤ 질문이 없는 화면·박스</button>
   </div>
   <div class="mini" id="mini"></div>
@@ -338,16 +356,20 @@ function loadX(file) {
 function metaUI() { document.getElementById('rn').value = ANS.meta.name || ''; document.getElementById('rr').value = ANS.meta.role || ''; }
 
 function card(q, extra) {
+  const s1 = q.scr[0];
   return `<article class="q${done(q.id) ? ' done' : ''}${extra || ''}" id="q-${q.id}" data-qid="${q.id}" data-p="${q.pri}" data-s="${esc((q.id + ' ' + q.area + ' ' + q.sub + ' ' + q.q).toLowerCase())}">
-  <div class="qh"><span class="qid">${q.id}</span><span class="pri ${pcls(q.pri)}">${q.pri}</span><span class="area">${esc(q.area.replace(/^[A-I]\. /, ''))} · ${esc(q.sub)}</span>
-   <span class="area" style="margin-left:auto">${q.st.map(s => STN(s) + '단계').join(' · ')}</span></div>
+  <div class="qh"><span class="qid">${q.id}</span><span class="pri ${pcls(q.pri)}">${q.pri}</span><span class="area">${esc(q.sub)}</span><span class="stg">${q.st.map(STN).join('·')}단계</span></div>
   <p class="t">${esc(q.q)}</p>
-  ${q.ref ? `<p class="ref">참고: ${esc(q.ref)}</p>` : ''}${q.att ? `<p class="ref">📎 요청 자료: ${esc(q.att)}</p>` : ''}
-  <div class="pt"><b>화면에서 볼 것</b> · ${esc(q.pt)}</div>
-  <div class="lk"><span class="lb">화면</span>${q.scr.map(([v, r]) => scrChip(v, r, q.box[0])).join('')}
-   <span class="sp"></span>${q.box.length ? '<span class="lb">흐름도</span>' + q.box.map(boxChip).join('') : ''}
-   <span class="sp"></span><span class="lb">상세 설계</span>${q.des.map(a => `<a class="chip des" href="${desUrl(a)}" target="design">${esc(DES[a] || a)}</a>`).join('')}
-   <span class="lb" style="margin-left:6px">검토 자료</span>${q.rev.map(a => `<a class="chip rev" href="${revUrl(a)}" target="review">${esc(REV[a] || a)}</a>`).join('')}</div>${ansBox(q)}</article>`;
+  ${q.ref ? `<p class="ref">참고: ${esc(q.ref)}</p>` : ''}${q.att ? `<p class="ref">요청 자료: ${esc(q.att)}</p>` : ''}
+  ${ansBox(q)}
+  <div class="qf"><a class="go1" href="${scrUrl(s1[0], s1[1], q.box[0])}" target="qproto">화면 열기: ${esc(SCRN[s1[0]] ? SCRN[s1[0]][2] : s1[0])} →</a><button type="button" data-flowq="${q.id}">흐름도에서 위치</button></div>
+  <details class="more"><summary>자세히 · 화면에서 볼 것 · 연결 문서</summary>
+   <div class="pt"><b>화면에서 볼 것</b> · ${esc(q.pt)}</div>
+   <div class="lk"><span class="lb">관련 화면</span>${q.scr.map(([v, r]) => scrChip(v, r, q.box[0])).join('')}
+    ${q.box.length ? '<span class="sp"></span><span class="lb">흐름도</span>' + q.box.map(boxChip).join('') : ''}
+    <span class="sp"></span><span class="lb">상세 설계</span>${q.des.map(a => `<a class="chip des" href="${desUrl(a)}" target="design">${esc(DES[a] || a)}</a>`).join('')}
+    <span class="lb" style="margin-left:6px">검토 자료</span>${q.rev.map(a => `<a class="chip rev" href="${revUrl(a)}" target="review">${esc(REV[a] || a)}</a>`).join('')}</div>
+  </details></article>`;
 }
 
 /* ① 흐름도로 보기 */
@@ -408,7 +430,7 @@ function hlBoard() {
   document.querySelectorAll('#fp .q').forEach(c => {
     const on = c.id === 'q-' + QSEL; c.classList.toggle('on', on);
     const old = c.querySelector('.path'); if (old) old.remove();
-    if (on) c.querySelector('.pt').insertAdjacentHTML('afterend', `<div class="path">흐름 위치: ${q.box.length ? q.box.slice().sort((a, b) => BOX[a][1] - BOX[b][1]).map(x => x + ' ' + BOX[x][0]).join(' → ') : '박스 없음 (' + q.st.map(STN).join('·') + '단계 공통)'}</div>`);
+    if (on) c.querySelector('.qf').insertAdjacentHTML('beforebegin', `<div class="path">흐름 위치: ${q.box.length ? q.box.slice().sort((a, b) => BOX[a][1] - BOX[b][1]).map(x => x + ' ' + BOX[x][0]).join(' → ') : '박스 없음 (' + q.st.map(STN).join('·') + '단계 공통)'}</div>`);
   });
 }
 
@@ -451,17 +473,16 @@ function vActor() {
   </div></div>`;
 }
 
-/* ③ 질문지 순서 */
+/* ④ 질문별 카드 */
+const AREAS = [...new Set(Q.map(q => q.area))];
+const aid = a => 'area-' + a.charAt(0);
+function navTxt(a) { const qs = QM.filter(q => q.area === a), n = qs.filter(q => done(q.id)).length; return `<i class="${n === qs.length ? 'full' : ''}">${n}/${qs.length}</i>`; }
 function vList() {
-  return `<div style="margin-top:14px;overflow-x:auto"><table><thead><tr><th>번호</th><th style="width:34%">질문</th><th>단계</th><th>답할 액터 · 화면</th><th>흐름도 박스</th><th>상세 설계 · 검토 자료</th><th>내 답변</th></tr></thead><tbody>
-  ${QM.map(q => `<tr data-qid="${q.id}" data-p="${q.pri}" data-s="${esc((q.id + ' ' + q.sub + ' ' + q.q).toLowerCase())}"><td class="id" data-go="${q.id}">${q.id}<br><span class="pri ${pcls(q.pri)}">${q.pri}</span></td>
-    <td><b style="font-weight:600">${esc(q.sub)}</b><br>${esc(q.q)}</td>
-    <td>${q.st.map(s => `<a href="#" data-stage="${STN(s)}">${STN(s)}</a>`).join(' · ')}</td>
-    <td>${q.scr.map(([v, r]) => scrChip(v, r, q.box[0])).join('<br>')}</td>
-    <td>${q.box.map(boxChip).join('<br>') || '—'}</td>
-    <td>${q.des.map(a => `<a class="chip des" href="${desUrl(a)}" target="design">${esc(DES[a] || a)}</a>`).join(' ')} ${q.rev.map(a => `<a class="chip rev" href="${revUrl(a)}" target="review">${esc(REV[a] || a)}</a>`).join(' ')}</td><td class="ansc">${done(q.id) ? esc(aOf(q.id).t) : '<span class="area">— 미답변 (번호를 누르면 답변 칸으로)</span>'}</td></tr>`).join('')}
-  </tbody></table></div>`;
+  return `<div class="lv"><nav class="lnav">${AREAS.map(a => `<button data-area="${aid(a)}"><span>${esc(a)}</span>${navTxt(a)}</button>`).join('')}</nav><div>
+   ${AREAS.map(a => `<section class="asec" id="${aid(a)}"><h2>${esc(a)} <span>질문 ${QM.filter(q => q.area === a).length}개</span></h2><div class="qs1">${QM.filter(q => q.area === a).map(q => card(q)).join('')}</div></section>`).join('')}
+  </div></div>`;
 }
+function updNav() { document.querySelectorAll('.lnav button').forEach(b => { const a = AREAS.find(x => aid(x) === b.dataset.area); b.querySelector('i').outerHTML = navTxt(a); }); }
 
 /* ④ 빈 곳 */
 function vGap() {
@@ -492,19 +513,26 @@ function filt() {
     e.classList.toggle('hide', !ok);
   });
   root.querySelectorAll('.scrb').forEach(b => b.classList.toggle('hide', !b.querySelector('.li:not(.hide)')));
+  root.querySelectorAll('.asec').forEach(b => b.classList.toggle('hide', !b.querySelector('.q:not(.hide)')));
 }
 function goQ(id) {
-  VIEW = 'stage'; PRI = 'all'; SQ = ''; UNANS = false; document.getElementById('bun').classList.remove('on'); document.getElementById('qsrch').value = '';
+  VIEW = 'list'; PRI = 'all'; SQ = ''; UNANS = false; document.getElementById('bun').classList.remove('on'); document.getElementById('qsrch').value = '';
   document.querySelectorAll('#fl button').forEach(b => b.classList.toggle('on', b.dataset.p === 'all'));
   draw();
   const e = document.getElementById('q-' + id); if (!e) return;
   e.scrollIntoView({behavior: 'smooth', block: 'center'}); e.classList.add('flash'); const ta = e.querySelector('textarea'); if (ta) setTimeout(() => ta.focus({preventScroll: true}), 450); setTimeout(() => e.classList.remove('flash'), 2200);
 }
 document.addEventListener('click', e => {
+  const fwq = e.target.closest('[data-flowq]'); if (fwq) {
+    const q = QI[fwq.dataset.flowq]; VIEW = 'flow'; FSEL = q.box.length ? {t: 'box', v: q.box[0]} : {t: 'st', v: q.st[0]}; QSEL = q.id; draw();
+    history.replaceState(null, '', '#flow'); document.querySelector('.bar').scrollIntoView();
+    const c = document.getElementById('q-' + q.id); if (c) { document.getElementById('fp').scrollTop = c.offsetTop - 120; c.classList.add('flash'); setTimeout(() => c.classList.remove('flash'), 2000); }
+    return; }
+  const ar = e.target.closest('[data-area]'); if (ar) { document.getElementById(ar.dataset.area).scrollIntoView({behavior: 'smooth'}); return; }
   const fbx = e.target.closest('[data-fbox]'); if (fbx) { FSEL = {t: 'box', v: fbx.dataset.fbox}; QSEL = null; draw(); history.replaceState(null, '', '#flow:' + FSEL.v); document.getElementById('fp').scrollTop = 0; return; }
   const fst = e.target.closest('[data-fst]'); if (fst) { FSEL = {t: 'st', v: +fst.dataset.fst}; QSEL = null; draw(); history.replaceState(null, '', '#flow:st-' + STN(FSEL.v)); document.getElementById('fp').scrollTop = 0; return; }
   const fnv = e.target.closest('[data-fnav]'); if (fnv) { FSEL = {t: 'st', v: Math.max(0, Math.min(8, FSEL.v + +fnv.dataset.fnav))}; QSEL = null; draw(); history.replaceState(null, '', '#flow:st-' + STN(FSEL.v)); document.getElementById('fp').scrollTop = 0; return; }
-  const fq = e.target.closest('#fp .q'); if (fq && !e.target.closest('a,.ans')) { const id = fq.id.slice(2); QSEL = QSEL === id ? null : id; hlBoard(); return; }
+  const fq = e.target.closest('#fp .q'); if (fq && !e.target.closest('a,.ans,details,button')) { const id = fq.id.slice(2); QSEL = QSEL === id ? null : id; hlBoard(); return; }
   const t = e.target.closest('#tabs button'); if (t) { VIEW = t.dataset.v; draw(); history.replaceState(null, '', '#' + VIEW); window.scrollTo(0, 0); return; }
   const p = e.target.closest('#fl button'); if (p) { PRI = p.dataset.p; document.querySelectorAll('#fl button').forEach(b => b.classList.toggle('on', b === p)); VIEW === 'flow' ? draw() : filt(); return; }
   const a = e.target.closest('.an button'); if (a) { ACT = a.dataset.a; draw(); history.replaceState(null, '', '#actor:' + ACT); return; }
@@ -525,6 +553,7 @@ document.addEventListener('input', e => {
   if (ta.dataset.ans) a.t = ta.value; else a.f = ta.value;
   ANS.a[id] = a; saveA();
   const host = ta.closest('.q,.li'); if (host) host.classList.toggle('done', done(id));
+  if (VIEW === 'list') updNav();
   if (ta.tagName === 'TEXTAREA') { ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight + 2, 360) + 'px'; }
 });
 document.getElementById('bun').addEventListener('click', e => { UNANS = !UNANS; e.target.classList.toggle('on', UNANS); VIEW === 'flow' ? draw() : filt(); });
